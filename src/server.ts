@@ -54,7 +54,12 @@ app.get('/api/recover', (_req: Request, res: Response) => {
   });
 });
 
-// BUG: Missing Sentry.Handlers.errorHandler()
+app.use(Sentry.Handlers.errorHandler());
+
+app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
+  log('error', 'unhandled_error', { message: err.message, stack: err.stack });
+  res.status(500).json({ error: err.message });
+});
 
 app.listen(PORT, () => {
   log('info', 'server_started', { port: PORT });
