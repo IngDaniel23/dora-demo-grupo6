@@ -4,8 +4,12 @@ import path from 'path';
 import { log } from './logger';
 import { DoraMetrics } from './types';
 
+import cors from 'cors';
+
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+app.use(cors());
 
 Sentry.init({
   dsn: process.env.SENTRY_DSN || '',
