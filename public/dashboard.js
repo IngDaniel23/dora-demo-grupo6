@@ -30,7 +30,10 @@ async function fetchMetrics() {
 }
 document.getElementById('btn-crash')?.addEventListener('click', async () => {
     try {
-        await fetch('http://localhost:3000/crash');
+        const res = await fetch('http://localhost:3000/crash');
+        if (!res.ok) {
+            throw new Error('Server returned an error');
+        }
     }
     catch (err) {
         const banner = document.getElementById('alert-banner');
