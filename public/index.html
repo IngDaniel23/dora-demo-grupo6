@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DORA Metrics Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DORA Metrics Dashboard</h1>
+      <div class="controls">
+        <button id="btn-crash" class="btn btn-danger">Trigger Crash</button>
+        <button id="btn-recover" class="btn btn-success">Recover Service</button>
+      </div>
+    </header>
+
+    <div id="alert-banner" class="alert hidden"></div>
+
+    <div class="metrics-grid">
+      <div class="card" id="card-df">
+        <h2>Deployment Frequency</h2>
+        <div class="value" id="val-df">--</div>
+        <div class="badge" id="badge-df">Loading</div>
+      </div>
+      
+      <div class="card" id="card-lt">
+        <h2>Lead Time for Changes</h2>
+        <div class="value" id="val-lt">--</div>
+        <div class="badge" id="badge-lt">Loading</div>
+      </div>
+
+      <div class="card" id="card-cfr">
+        <h2>Change Failure Rate</h2>
+        <div class="value" id="val-cfr">--</div>
+        <div class="badge" id="badge-cfr">Loading</div>
+      </div>
+
+      <div class="card" id="card-fdrt">
+        <h2>Failed Deployment Recovery Time</h2>
+        <div class="value" id="val-fdrt">--</div>
+        <div class="badge" id="badge-fdrt">Loading</div>
+      </div>
+    </div>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
